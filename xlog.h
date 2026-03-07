@@ -72,7 +72,7 @@ public:
   }
   xlog& operator -= (std::vector<xlog>& rhs) { return *this -= sum(rhs); }
   friend xlog operator - (xlog lhs, xlog rhs) { return lhs -= rhs; }
-  //---------------------------------------------------------------------------- Potenzieren
+  //---------------------------------------------------------------------------- Potenzierung
   xlog& pow(uint64_t exp) {
     if (logarithm != LOG_0) {
       logarithm *= (double) exp;
