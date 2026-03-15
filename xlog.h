@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <float.h>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -101,7 +102,7 @@ public:
   //---------------------------------------------------------------------------- Ausgabe
   friend std::ostream& operator << (std::ostream& os, xlog x) {
     if (x.logarithm != LOG_0) {
-      static constexpr double LOG10_e = 0.4342944819032518;
+      static constexpr double LOG10_e = M_LOG10E;
       double logarithm10 = x.logarithm * LOG10_e;
       double exponent10  = std::floor(logarithm10);
       double mantissa10  = std::pow(10, logarithm10 - exponent10);
@@ -155,7 +156,7 @@ private:
   //---------------------------------------------------------------------------- Konstanten
   static constexpr double LOG_0 = -std::numeric_limits<double>::infinity();
   static constexpr double LOG_1 = 0.0;
-  static constexpr double BASE_CUT = 36.736800569677108;  // 53 * log(2)
+  static constexpr double BASE_CUT = DBL_MANT_DIG * M_LN2;
   //---------------------------------------------------------------------------- Klassenvariablen
   inline static struct FPESetup {
     FPESetup() {
