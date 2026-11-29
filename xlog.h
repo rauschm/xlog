@@ -107,14 +107,14 @@ public:
       double exponent10  = std::floor(logarithm10);
       double mantissa10  = std::pow(10, logarithm10 - exponent10);
       {
-        const auto current_floatformat = std::cout.flags();
-        const auto current_precision = std::cout.precision();
+        const auto current_floatformat = os.flags();
+        const auto current_precision = os.precision();
 
         os << std::defaultfloat << mantissa10 << 'e'
             << std::fixed << std::setprecision(0) << exponent10;
 
-        std::cout.flags(current_floatformat);
-        std::cout.precision(current_precision);
+        os.flags(current_floatformat);
+        os.precision(current_precision);
       }
     } else {
       os << 0;
