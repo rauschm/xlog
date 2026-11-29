@@ -111,7 +111,7 @@ public:
         const auto current_precision = os.precision();
 
         os << std::defaultfloat << mantissa10 << 'e'
-            << std::fixed << std::setprecision(0) << exponent10;
+           << std::fixed << std::setprecision(0) << exponent10;
 
         os.flags(current_floatformat);
         os.precision(current_precision);
